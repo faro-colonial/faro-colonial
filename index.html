@@ -108,7 +108,7 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
 
 /* --- Servicios en un vistazo + infografía de pasos (27 nov 2026) --- */
 section{scroll-margin-top:72px}
-.svc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
 @media(max-width:1000px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.svc-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.svc-grid{grid-template-columns:1fr}}
@@ -169,6 +169,7 @@ section{scroll-margin-top:72px}
   <button data-target="billar-eventos">Billar y eventos</button>
   <button data-target="complejo">El complejo</button>
   <button data-target="como-pedir">Cómo pedir</button>
+  <button data-target="comentarios">Comentarios</button>
 </div></nav>
 
 <main class="wrap">
@@ -176,12 +177,12 @@ section{scroll-margin-top:72px}
   <section id="servicios" aria-label="Servicios del complejo">
     <span class="pill" style="background:#ECFDF5;color:#065F46">Todo el complejo en un vistazo</span>
     <h2 style="margin-top:12px">¿Qué quieres hacer hoy?</h2>
-    <p class="muted">Cinco servicios, una sola página. Toca uno y vas directo.</p>
+    <p class="muted">Seis servicios, una sola página. Toca uno y vas directo.</p>
     <div class="svc-grid">
       <article class="card svc"><div class="card-body">
         <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span>
         <h3>El Colonial a domicilio</h3>
-        <p class="muted small">Papas rellenas, arroz frito, pizza, fabada y más, a tu puerta.</p>
+        <p class="muted small">Desayuno de la casa, pizzas, picaderas y cocteles, a tu puerta.</p>
         <p class="svc-fact">Mensajería en Guanabacoa · 300 CUP</p>
         <a class="btn btn-primary" href="#cocina">Ver el menú</a>
       </div></article>
@@ -213,6 +214,13 @@ section{scroll-margin-top:72px}
         <p class="svc-fact">Todo puesto por el complejo</p>
         <a class="btn" href="#billar-eventos">Ver eventos</a>
       </div></article>
+      <article class="card svc"><div class="card-body">
+        <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.1 4.4L19 8l-3.6 3.3.9 4.9L12 13.7 7.7 16.2 8.6 11.3 5 8l4.9-.6z"/></svg></span>
+        <h3>Fin de año para empresas</h3>
+        <p class="muted small">Fiestas de fin de año para empresas y centros de trabajo: cena o buffet, música, decoración y brindis.</p>
+        <p class="svc-fact">Todo puesto por el complejo</p>
+        <a class="btn" href="#billar-eventos">Ver fin de año</a>
+      </div></article>
     </div>
   </section>
 
@@ -221,7 +229,7 @@ section{scroll-margin-top:72px}
     <span class="pill">Cómo pedir en 3 pasos</span>
     <h2 style="margin-top:12px">Pedir es así de fácil</h2>
     <div class="how-steps">
-      <article class="card how-step"><div class="card-body"><span class="how-num">1</span><h3>Elige tus platos</h3><p class="muted small">Toca Añadir en el menú. Los precios de la comida se confirman por WhatsApp.</p></div></article>
+      <article class="card how-step"><div class="card-body"><span class="how-num">1</span><h3>Elige tus platos</h3><p class="muted small">Toca Añadir en el menú. Todos los precios están en CUP, directo del menú del local.</p></div></article>
       <article class="card how-step"><div class="card-body"><span class="how-num">2</span><h3>Envíalo por WhatsApp</h3><p class="muted small">El pedido llega ya escrito al +53 5 5178896. También puedes escribir o llamar directo.</p></div></article>
       <article class="card how-step"><div class="card-body"><span class="how-num">3</span><h3>Recíbelo o recoge</h3><p class="muted small">Mensajería en Guanabacoa: 300 CUP por pedido. O recoge gratis en El Colonial.</p></div></article>
     </div>
@@ -232,13 +240,20 @@ section{scroll-margin-top:72px}
   <section id="cocina">
     <span class="pill" style="background:#FFF1E6;color:#9A3412">Restaurante El Colonial · Patio, mural y escenario</span>
     <h2 style="margin-top:12px">Los clásicos de El Colonial — a domicilio</h2>
-    <p class="muted">Los platos que la gente recuerda y vuelve a pedir en Guanabacoa: papas rellenas, arroz frito, pizzetas, sándwiches, fabada, pizza, croquetas y una Cristal bien fría. Toca “Añadir”, elige tu zona y envía: el mensaje llega listo a WhatsApp.</p>
+    <p class="muted">El menú real del bar-restaurante, con precios en CUP: desayuno de la casa, pizzas napolitanas con agregos, picaderas, destilados, cocteles y las cervezas del bar. Toca “Añadir”, elige tu zona y envía: el mensaje llega listo a WhatsApp.</p>
+    <div class="menu-grid" style="margin:16px 0">
+      <figure class="card" style="margin:0"><img src="img/menu-comida.webp" alt="Menú de comida del bar-restaurante Faro-Colonial: desayuno de la casa, pizzas, agregos y picaderas" style="height:auto" loading="lazy"><figcaption class="card-body small muted">Menú de comida — precios en CUP, del menú del local (1 dic 2026).</figcaption></figure>
+      <figure class="card" style="margin:0"><img src="img/menu-bebidas.webp" alt="Menú de bebidas del bar-restaurante Faro-Colonial: destilados y licores, cocteles y del bar" style="height:auto" loading="lazy"><figcaption class="card-body small muted">Menú de bebidas — precios en CUP, del menú del local (1 dic 2026).</figcaption></figure>
+    </div>
     <div class="filters" id="filters">
       <button class="active" data-filter="all">Todo</button>
-      <button data-filter="clasico">Los clásicos</button>
-      <button data-filter="pizza">Pizza y pizzetas</button>
-      <button data-filter="picar">Para picar</button>
-      <button data-filter="combo">Combos y bebidas</button>
+      <button data-filter="desayuno">Desayuno</button>
+      <button data-filter="pizza">Pizzas</button>
+      <button data-filter="picaderas">Picaderas</button>
+      <button data-filter="destilados">Destilados</button>
+      <button data-filter="cocteles">Cocteles</button>
+      <button data-filter="bar">Del bar</button>
+      <button data-filter="combo">Combos</button>
     </div>
     <div class="grid2">
       <div class="menu-grid" id="menuGrid"></div>
@@ -339,6 +354,11 @@ section{scroll-margin-top:72px}
         <h3>Electricidad y aire acondicionado garantizados</h3>
         <p class="muted">En El Faro y en el billar, la electricidad y el aire acondicionado están garantizados durante los apagones.</p>
       </div></article>
+      <article class="card"><div class="card-body">
+        <h3>Actividades de fin de año para empresas</h3>
+        <p class="muted">Cierre el año con su colectivo en el complejo: cena o buffet, música, decoración y brindis, todo puesto por el complejo. Salones para empresas y centros de trabajo, con electricidad y aire acondicionado garantizados. Reserve con antelación por WhatsApp.</p>
+        <a class="btn btn-primary" href="https://wa.me/5355178896?text=Hola%2C%20quiero%20reservar%20una%20actividad%20de%20fin%20de%20a%C3%B1o%20para%20mi%20empresa%20en%20el%20Complejo%20Faro-Colonial">Reservar fin de año por WhatsApp</a>
+      </div></article>
     </div>
     <p class="small muted" style="margin-top:12px">Reservas y más información por WhatsApp: <a href="https://wa.me/5355178896">+53 5 5178896</a>.</p>
   </section>
@@ -352,7 +372,7 @@ section{scroll-margin-top:72px}
       <article class="card"><div class="card-body">
         <span class="badge">De día · Restaurante</span>
         <h3 style="margin-top:10px">El Colonial</h3>
-        <p class="muted small">Patio al aire libre, mural colorido y escenario. Aquí se sirve la comida criolla y de barrio de toda la vida — papas rellenas, arroz frito, fabada, pizzas y pizzetas, sándwiches y croquetas — y de aquí salen los pedidos a domicilio para Guanabacoa y alrededores.</p>
+        <p class="muted small">Patio al aire libre, mural colorido y escenario. Aquí se sirve el menú del bar-restaurante — desayuno de la casa, pizzas napolitanas, picaderas, cocteles y destilados — y de aquí salen los pedidos a domicilio para Guanabacoa y alrededores.</p>
       </div></article>
       <article class="card"><div class="card-body">
         <span class="badge">De noche · Bar y disco</span>
@@ -363,6 +383,19 @@ section{scroll-margin-top:72px}
     <div class="card" style="margin-top:14px"><div class="card-body">
       <h3>Lista para publicar: enlace público, sin pagar hosting</h3>
       <p class="muted small" style="margin:0">Esta página es ligera: un archivo pequeño con sus fotos optimizadas en su propia carpeta. Publicada en un hosting gratuito (GitHub Pages, Netlify o Cloudflare Pages) queda con un <strong>enlace público https</strong> que abre igual desde Guanabacoa que desde fuera de Cuba — ideal para que la familia en el exterior también pida comida para los de aquí o reserve la noche. Ese enlace es el que va en el QR, en la página de Facebook del complejo y en el estado de WhatsApp. Sin mensualidad, sin tarjeta y sin servidor propio.</p>
+    </div></div>
+  </section>
+
+  <!-- COMENTARIOS -->
+  <section id="comentarios" style="border-top:1px solid var(--line)">
+    <span class="pill" style="background:#EFF6FF;color:#1D4ED8">Tu opinión nos ayuda</span>
+    <h2 style="margin-top:12px">¿Cómo te atendimos?</h2>
+    <p class="muted">Cuéntanos cómo fue tu visita, tu pedido o tu evento. Tu comentario llega directo a la administración del complejo y nos ayuda a mejorar. No publicamos tu nombre.</p>
+    <div class="card"><div class="card-body">
+      <div class="field"><label for="fbName">Tu nombre (opcional)</label><input id="fbName" type="text" placeholder="Ej. María González"></div>
+      <div class="field"><label for="fbText">Tu comentario</label><textarea id="fbText" rows="4" placeholder="Ej. La pizza llegó caliente y a tiempo, gracias."></textarea></div>
+      <button class="btn btn-primary" id="sendFb" style="width:100%">Enviar comentario</button>
+      <p class="small muted" style="margin-top:10px">Al enviar, se abre WhatsApp con tu comentario ya escrito, directo a la administración del complejo.</p>
     </div></div>
   </section>
 
@@ -422,7 +455,7 @@ section{scroll-margin-top:72px}
 
 <footer><div class="wrap">
   <strong>Complejo Faro-Colonial Guanabacoa</strong> — Máximo Gómez entre Pepe Antonio y División, Guanabacoa, La Habana. Bar El Faro · Restaurante El Colonial.<br>
-  Prototipo a partir de la identidad y la oferta conocidas del complejo (página de Facebook “Complejo Faro-Colonial Guanabacoa”): sus platos clásicos, su patio con mural y escenario, y sus noches “Baila sin límite”. Precios de la comida a confirmar por WhatsApp. WhatsApp de pedidos y reservas: +53 5 5178896.<br>
+  Precios en CUP según el menú del bar-restaurante del local (1 dic 2026). WhatsApp de pedidos y reservas: +53 5 5178896. Teléfono del local: 52155923.<br>
   Fotos de los platos: imágenes de referencia publicadas en la web por restaurantes y sitios de cocina cubana; se sustituirán por las fotos reales del local.
 </div></footer>
 
@@ -434,16 +467,58 @@ section{scroll-margin-top:72px}
 
 <script>
 var MENU=[
- {id:1,name:"Papas rellenas de El Colonial",cat:"clasico",price:0,desc:"Las de siempre: papa dorada, relleno criollo jugoso. La ración trae 2. Las más recordadas del Faro.",img:"img/papas-rellenas.webp"},
- {id:2,name:"Arroz frito especial",cat:"clasico",price:0,desc:"Arroz frito con jamón, cerdo, pollo, camarón y tortilla, al estilo de la casa.",img:"img/arroz-frito.webp"},
- {id:3,name:"Fabada de la casa",cat:"clasico",price:0,desc:"Fabada contundente con su compango, para los que vienen buscando plato fuerte.",img:"img/fabada.webp"},
- {id:4,name:"Sándwich El Faro",cat:"clasico",price:0,desc:"Sándwich cubano prensado: cerdo, jamón, queso, pepinillo y mostaza. Con papitas.",img:"img/sandwich-faro.webp"},
- {id:5,name:"Pizza familiar",cat:"pizza",price:0,desc:"La pizza grande para compartir: queso, jamón y el borde crujiente de siempre.",img:"img/pizza-familiar.webp"},
- {id:6,name:"Pizzeta personal",cat:"pizza",price:0,desc:"Pizzeta individual de queso o jamón — la merienda clásica del barrio.",img:"img/pizzeta.webp"},
- {id:7,name:"Croquetas de la casa (x8)",cat:"picar",price:0,desc:"Croquetas cremosas de jamón, recién fritas. Para picar en el patio o en casa.",img:"img/croquetas.webp"},
- {id:8,name:"Para picar en El Faro",cat:"picar",price:0,desc:"Papas rellenas + croquetas para compartir, pensado para la barra y la previa del baile.",img:"img/para-picar.webp"},
- {id:9,name:"Cerveza Cristal bien fría",cat:"combo",price:0,desc:"Una Cristal fría para acompañar. En el local, en el patio o junto a tu pedido.",img:"img/cristal.webp"},
- {id:10,name:"Combo Colonial para 2",cat:"combo",price:0,desc:"Arroz frito + papas rellenas + croquetas + 2 Cristal. El resumen del complejo en una caja.",img:"img/combo-colonial.webp"},
+ {id:1,name:"Desayuno de la casa",cat:"desayuno",price:1000,desc:"Tostadas, yogurt natural (búfalo, cabra, mixto o vaca), croquetas y embutidos.",img:"img/croquetas.webp"},
+ {id:2,name:"Pizza Napolitana Grande",cat:"pizza",price:2000,desc:"Pizza napolitana grande, para compartir.",img:"img/pizza-familiar.webp"},
+ {id:3,name:"Pizza Napolitana Pequeña",cat:"pizza",price:650,desc:"Pizza napolitana pequeña, individual.",img:"img/pizzeta.webp"},
+ {id:4,name:"Agrego: Salami",cat:"pizza",price:650,desc:"Agrego de salami para la pizza.",img:""},
+ {id:5,name:"Agrego: Jamón",cat:"pizza",price:650,desc:"Agrego de jamón para la pizza.",img:""},
+ {id:6,name:"Agrego: Chorizo",cat:"pizza",price:600,desc:"Agrego de chorizo para la pizza.",img:""},
+ {id:7,name:"Agrego: Queso Blanco",cat:"pizza",price:550,desc:"Agrego de queso blanco para la pizza.",img:""},
+ {id:8,name:"Agrego: Queso de Búfalo",cat:"pizza",price:600,desc:"Agrego de queso de búfalo para la pizza.",img:""},
+ {id:9,name:"Agrego: Cebolla",cat:"pizza",price:300,desc:"Agrego de cebolla para la pizza.",img:""},
+ {id:10,name:"Agrego: Ají",cat:"pizza",price:300,desc:"Agrego de ají para la pizza.",img:""},
+ {id:11,name:"Brochetas",cat:"picaderas",price:2800,desc:"Brochetas para picar en el patio o en casa.",img:"img/para-picar.webp"},
+ {id:12,name:"Picadera Mixta",cat:"picaderas",price:2800,desc:"Surtido de quesos, embutidos y croquetas.",img:"img/para-picar.webp"},
+ {id:13,name:"Croquetas al plato",cat:"picaderas",price:850,desc:"Croquetas de la casa, recién fritas.",img:"img/croquetas.webp"},
+ {id:14,name:"Pollo asado",cat:"picaderas",price:3000,desc:"Pollo asado, para compartir.",img:"img/combo-colonial.webp"},
+ {id:15,name:"Vodka Red Tzarina",cat:"destilados",price:500,desc:"Vodka Red Tzarina.",img:""},
+ {id:16,name:"Brandy Terry Malla Dorada",cat:"destilados",price:1000,desc:"Brandy Terry Malla Dorada.",img:""},
+ {id:17,name:"Brandy Veterano",cat:"destilados",price:900,desc:"Brandy Veterano.",img:""},
+ {id:18,name:"Brandy Espléndido",cat:"destilados",price:900,desc:"Brandy Espléndido.",img:""},
+ {id:19,name:"Whisky Reina Margot",cat:"destilados",price:650,desc:"Whisky Reina Margot.",img:""},
+ {id:20,name:"Whisky Ballantien's",cat:"destilados",price:650,desc:"Whisky Ballantien's.",img:""},
+ {id:21,name:"Whisky Sir Edward's",cat:"destilados",price:500,desc:"Whisky Sir Edward's.",img:""},
+ {id:22,name:"Whisky Old Postman",cat:"destilados",price:450,desc:"Whisky Old Postman.",img:""},
+ {id:23,name:"Ron Cacique",cat:"destilados",price:1000,desc:"Ron Cacique.",img:""},
+ {id:24,name:"Ron Dominicano",cat:"destilados",price:900,desc:"Ron Dominicano.",img:""},
+ {id:25,name:"Ron Brugal Añejo",cat:"destilados",price:900,desc:"Ron Brugal Añejo.",img:""},
+ {id:26,name:"Ginebra Tanqueray",cat:"destilados",price:900,desc:"Ginebra Tanqueray.",img:""},
+ {id:27,name:"Ginebra Beefeater",cat:"destilados",price:800,desc:"Ginebra Beefeater.",img:""},
+ {id:28,name:"Michelada",cat:"cocteles",price:1500,desc:"Coctel Michelada.",img:""},
+ {id:29,name:"Chelada",cat:"cocteles",price:1500,desc:"Coctel Chelada.",img:""},
+ {id:30,name:"John Collins",cat:"cocteles",price:1500,desc:"Coctel John Collins.",img:""},
+ {id:31,name:"Gin Collins",cat:"cocteles",price:1500,desc:"Coctel Gin Collins.",img:""},
+ {id:32,name:"Cubanito",cat:"cocteles",price:1400,desc:"Coctel Cubanito.",img:""},
+ {id:33,name:"Piña Colada",cat:"cocteles",price:1200,desc:"Coctel Piña Colada.",img:""},
+ {id:34,name:"Cuba Libre",cat:"cocteles",price:1200,desc:"Coctel Cuba Libre.",img:""},
+ {id:35,name:"Vodka Collins",cat:"cocteles",price:1200,desc:"Coctel Vodka Collins.",img:""},
+ {id:36,name:"Vodka Tonic",cat:"cocteles",price:1200,desc:"Coctel Vodka Tonic.",img:""},
+ {id:37,name:"Limonada Frappé",cat:"cocteles",price:1200,desc:"Limonada Frappé.",img:""},
+ {id:38,name:"Manhattan",cat:"cocteles",price:1200,desc:"Coctel Manhattan.",img:""},
+ {id:39,name:"Daiquirí",cat:"cocteles",price:1000,desc:"Coctel Daiquirí.",img:""},
+ {id:40,name:"Limonada Natural",cat:"cocteles",price:1000,desc:"Limonada Natural.",img:""},
+ {id:41,name:"Laguna Azul",cat:"cocteles",price:950,desc:"Coctel Laguna Azul.",img:""},
+ {id:42,name:"Kamikaza Blue",cat:"cocteles",price:950,desc:"Coctel Kamikaza Blue.",img:""},
+ {id:43,name:"Caipiroska",cat:"cocteles",price:900,desc:"Coctel Caipiroska.",img:""},
+ {id:44,name:"Canchánchara",cat:"cocteles",price:900,desc:"Coctel Canchánchara.",img:""},
+ {id:45,name:"Whisky Sour",cat:"cocteles",price:800,desc:"Coctel Whisky Sour.",img:""},
+ {id:46,name:"Gin Fizz",cat:"cocteles",price:1200,desc:"Coctel Gin Fizz.",img:""},
+ {id:47,name:"Cerveza Cristal",cat:"bar",price:800,desc:"Cerveza Cristal bien fría.",img:"img/cristal.webp"},
+ {id:48,name:"Cerveza Unlaguer",cat:"bar",price:750,desc:"Cerveza Unlaguer.",img:""},
+ {id:49,name:"Cerveza Moyoc",cat:"bar",price:750,desc:"Cerveza Moyoc.",img:""},
+ {id:50,name:"Energizante",cat:"bar",price:700,desc:"Bebida energizante.",img:""},
+ {id:51,name:"Refresco",cat:"bar",price:600,desc:"Refresco.",img:""},
+ {id:52,name:"Jugo de Caja",cat:"bar",price:300,desc:"Jugo de caja.",img:""},
  {id:99,name:"Noche completa: cena + Baila sin límite",cat:"combo",price:0,desc:"Cena para 2 en casa + mesa frente a la pista en la noche del complejo.",img:"img/noche-completa.webp"}
 ];
 var SHOWS=[
@@ -460,7 +535,9 @@ function renderMenu(filter){
   MENU.filter(function(m){return filter==='all'||m.cat===filter}).forEach(function(m){
     var qty=cart[m.id]||0;
     var el=document.createElement('article'); el.className='card dish';
-    el.innerHTML='<img src="'+m.img+'" alt="'+m.name+'" loading="lazy"><div class="card-body"><h3>'+m.name+'</h3><p class="muted small" style="margin:0 0 10px">'+m.desc+'</p><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="price">Precio por WhatsApp</span>'+(qty?'<span class="qty"><button data-dec="'+m.id+'" aria-label="Quitar uno">−</button><strong>'+qty+'</strong><button data-inc="'+m.id+'" aria-label="Añadir uno">+</button></span>':'<button class="btn btn-primary" data-add="'+m.id+'" style="min-height:42px;padding:9px 14px">Añadir</button>')+'</div></div>';
+    var imgHtml=m.img?'<img src="'+m.img+'" alt="'+m.name+'" loading="lazy">':'';
+    var priceHtml=m.price?fmt(m.price):'Precio por WhatsApp';
+    el.innerHTML=imgHtml+'<div class="card-body"><h3>'+m.name+'</h3><p class="muted small" style="margin:0 0 10px">'+m.desc+'</p><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="price">'+priceHtml+'</span>'+(qty?'<span class="qty"><button data-dec="'+m.id+'" aria-label="Quitar uno">−</button><strong>'+qty+'</strong><button data-inc="'+m.id+'" aria-label="Añadir uno">+</button></span>':'<button class="btn btn-primary" data-add="'+m.id+'" style="min-height:42px;padding:9px 14px">Añadir</button>')+'</div></div>';
     g.appendChild(el);
   });
   g.querySelectorAll('[data-add],[data-inc]').forEach(function(b){b.onclick=function(){var id=+ (b.dataset.add||b.dataset.inc); cart[id]=(cart[id]||0)+1; sync();}});
@@ -473,9 +550,11 @@ function cartTotals(){
 }
 function orderText(){
   var t=cartTotals(); var lines=["*PEDIDO — Complejo Faro-Colonial · El Colonial a domicilio*",""];
-  Object.keys(cart).forEach(function(id){var m=MENU.find(function(x){return x.id==id}); lines.push("• "+cart[id]+" × "+m.name);});
+  Object.keys(cart).forEach(function(id){var m=MENU.find(function(x){return x.id==id}); lines.push("• "+cart[id]+" × "+m.name+(m.price?" — "+fmt(m.price*cart[id]):" — a confirmar"));});
   var zoneSel=document.getElementById('zone'); lines.push("","Entrega: "+zoneSel.options[zoneSel.selectedIndex].text+" ("+fmt(t.fee)+")");
-  lines.push("Comida: precio a confirmar por WhatsApp"); lines.push("Entrega: "+fmt(t.fee)); lines.push("*TOTAL COMIDA: a confirmar por WhatsApp*");
+  var pend=Object.keys(cart).some(function(id){return MENU.find(function(x){return x.id==id}).price===0});
+  lines.push("Comida: "+fmt(t.sub)); lines.push("Entrega: "+fmt(t.fee)); lines.push("*TOTAL: "+fmt(t.total)+"*");
+  if(pend) lines.push("Noche completa: precio a confirmar por WhatsApp");
   lines.push("Pago: "+document.getElementById('payMethod').value);
   lines.push("Nombre: "+(document.getElementById('custName').value||"—"));
   lines.push("Dirección: "+(document.getElementById('custAddr').value||"—"));
@@ -486,8 +565,8 @@ function sync(){
   renderMenu(currentFilter);
   var box=document.getElementById('cartItems'); var t=cartTotals();
   if(!Object.keys(cart).length){box.innerHTML='<p class="muted small">Tu cesta está vacía. Añade algo del menú.</p>';}
-  else{box.innerHTML=Object.keys(cart).map(function(id){var m=MENU.find(function(x){return x.id==id});return '<div class="cart-item"><span>'+cart[id]+' × '+m.name+'</span><strong>A confirmar</strong></div>'}).join('');}
-  document.getElementById('cartTotal').textContent=Object.keys(cart).length?('Entrega: '+fmt(t.fee)+' · Comida a confirmar por WhatsApp'):'0 CUP';
+  else{box.innerHTML=Object.keys(cart).map(function(id){var m=MENU.find(function(x){return x.id==id});return '<div class="cart-item"><span>'+cart[id]+' × '+m.name+'</span><strong>'+(m.price?fmt(m.price*cart[id]):'A confirmar')+'</strong></div>'}).join('');}
+  document.getElementById('cartTotal').textContent=Object.keys(cart).length?fmt(t.total):'0 CUP';
   document.getElementById('cartBreakdown').textContent=t.sub?("Subtotal "+fmt(t.sub)+" + entrega "+fmt(t.fee)):"";
   document.getElementById('smsLink').href='sms:+'+document.getElementById('bizPhone').value+'?&body='+encodeURIComponent(orderText());
 }
@@ -539,6 +618,16 @@ function renderPanel(){
 document.querySelectorAll('.nav button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.nav button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth'});};});
 // Data saver
 document.getElementById('dataSaver').addEventListener('change',function(e){document.body.classList.toggle('hide-images',e.target.checked); toast(e.target.checked?'Modo ahorro activado: sin fotos, carga más rápido':'Modo ahorro desactivado');});
+// Comentarios: llegan a la administración por WhatsApp; el número no se muestra en la página
+document.getElementById('sendFb').onclick=function(){
+  var txt=document.getElementById('fbText').value.trim();
+  if(!txt){toast('Escribe tu comentario antes de enviar');return;}
+  var name=document.getElementById('fbName').value.trim();
+  var msg='*COMENTARIO — Complejo Faro-Colonial*\n\n'+txt+(name?('\n\n— '+name):'');
+  var dest='535'+'3689138';
+  window.open('https://wa.me/'+dest+'?text='+encodeURIComponent(msg),'_blank');
+  toast('Gracias por tu comentario');
+};
 sync();
 </script>
 </body>
