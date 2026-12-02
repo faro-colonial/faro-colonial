@@ -56,13 +56,15 @@ section{padding:26px 0}
 .grid2{display:grid;grid-template-columns:1fr 380px;gap:22px;align-items:start}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}}
 .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.shows-grid{grid-template-columns:repeat(3,1fr)}
-@media(max-width:800px){.shows-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.menu-grid,.shows-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.menu-grid{grid-template-columns:1fr}}
+.shows-list{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;margin:14px 0 4px}
+.show-row{padding:9px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+@media(max-width:560px){.shows-list{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 .card-body{padding:16px}
 .dish{display:flex;flex-direction:column}
 .dish img{height:150px;object-fit:cover;width:100%}
+.card.show img{display:block;width:100%;height:150px;object-fit:cover}
 .price{font-family:JetBrains Mono,monospace;font-weight:700;color:var(--brand)}
 .menu-group-title{font-size:1.35rem;margin:20px 0 2px}
 .menu-subcat{font-weight:800;margin:14px 0 2px;color:var(--brand)}
@@ -75,10 +77,13 @@ section{padding:26px 0}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .filters button{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600}
 .filters button.active{background:var(--brand);color:#fff;border-color:var(--brand)}
-.cart{position:sticky;top:72px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.cart{position:sticky;top:72px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
 @media(max-width:900px){.cart{position:static}}
 .cart line{border-top:1px dashed var(--line)}
-.field{margin:10px 0}
+.field{margin:8px 0}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.res-grid .full{grid-column:1/-1}
+@media(max-width:560px){.res-grid{grid-template-columns:1fr}}
 .field label{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px}
 .field input,.field select,.field textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .qty{display:inline-flex;align-items:center;gap:6px}
@@ -291,27 +296,28 @@ section{scroll-margin-top:72px}
   <section id="cabaret" style="border-top:1px solid var(--line)">
     <span class="pill">Bar El Faro · Ambiente nocturno y mirador</span>
     <h2 style="margin-top:12px">De noche: Bar El Faro y “Baila sin límite”</h2>
-    <p class="muted">Al caer la tarde el complejo cambia de ritmo: barra en El Faro, show en el escenario del patio de El Colonial y después la disco “Baila sin límite” — pista de baile con luces láser, música y baile en pareja hasta tarde. Reserva por WhatsApp, sin taquilla en línea: confirmas y pagas en puerta o por Transfermóvil.</p>
+    <p class="muted">Al caer la tarde el complejo cambia de ritmo: barra en El Faro, show en el patio y después la disco “Baila sin límite” — pista de baile con luces láser hasta tarde. Reserva por WhatsApp: confirmas y pagas en puerta o por Transfermóvil.</p>
     <div class="card show" style="margin:18px 0">
       <img src="img/noche-completa.webp" alt="Noche de show y baile con luces, en el espíritu de las noches del Faro-Colonial" loading="lazy">
       <div class="card-body"><h3>La noche en el complejo</h3><p class="muted" style="margin:0">El Colonial: viernes y sábado 6:00 p. m.–2:00 a. m.; domingos 4:00 p. m.–10:00 p. m. · Sábados: cabaret (cover 1.000 CUP por persona) · Domingos: música y discotemba (cover 500 CUP) · Bar El Faro: entrada gratis · Mayores de 18 años en horario nocturno.</p></div>
     </div>
-    <div class="menu-grid shows-grid" id="showsGrid"></div>
+    <div class="shows-list" id="showsGrid"></div>
 
-    <div style="margin-top:22px;max-width:560px">
+    <div style="margin-top:16px;max-width:640px">
       <aside class="cart">
         <h3>Reservar</h3>
-        <div class="field"><label for="showSel">Show</label><select id="showSel"></select></div>
+        <div class="res-grid">
+        <div class="field full"><label for="showSel">Show</label><select id="showSel"></select></div>
         <div class="field"><label for="resDate">Fecha</label><input id="resDate" type="date"></div>
-        <div class="field"><label for="resZone">Zona</label><select id="resZone"><option value="0">Viernes — Noches urbanas · cover a confirmar por WhatsApp</option><option value="1000">Sábado — Cabaret — 1.000 CUP / persona</option><option value="500">Domingo — Música y discotemba — 500 CUP / persona</option><option value="0">Bar El Faro — entrada gratis (reserva de mesa)</option></select></div>
         <div class="field"><label for="resPeople">Personas</label><input id="resPeople" type="number" min="1" max="20" value="2"></div>
+        <div class="field full"><label for="resZone">Zona</label><select id="resZone"><option value="0">Viernes — Noches urbanas · cover a confirmar por WhatsApp</option><option value="1000">Sábado — Cabaret — 1.000 CUP / persona</option><option value="500">Domingo — Música y discotemba — 500 CUP / persona</option><option value="0">Bar El Faro — entrada gratis (reserva de mesa)</option></select></div>
         <div class="field"><label for="resName">Nombre de la reserva</label><input id="resName" type="text" placeholder="Ej. Carlos Pérez"></div>
         <div class="field"><label for="resPhone">Teléfono</label><input id="resPhone" type="tel" placeholder="5xxxxxxx"></div>
-        <div class="field"><label for="resNotes">Nota (cumpleaños, aniversario…)</label><input id="resNotes" type="text" placeholder="Opcional"></div>
+        <div class="field full"><label for="resNotes">Nota (cumpleaños, aniversario…)</label><input id="resNotes" type="text" placeholder="Opcional"></div>
+        </div>
         <div class="total"><span>Total a pagar en puerta</span><span id="resTotal">1 000 CUP</span></div>
         <p class="small muted">La mesa la asigna el complejo al confirmar la reserva por WhatsApp.</p>
-        <button class="btn btn-wa" id="sendRes" style="width:100%">Reservar por WhatsApp</button>
-        <button class="btn" id="copyRes" style="width:100%;margin-top:8px">Copiar reserva</button>
+        <div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-wa" id="sendRes" style="flex:1">Reservar por WhatsApp</button><button class="btn btn-ghost" id="copyRes">Copiar</button></div>
       </aside>
     </div>
   </section>
@@ -520,7 +526,7 @@ document.getElementById('sendWA').onclick=function(){
 document.getElementById('copyOrder').onclick=function(){ if(!Object.keys(cart).length){toast('La cesta está vacía');return;} navigator.clipboard&&navigator.clipboard.writeText(orderText()); toast('Pedido copiado — pégalo en WhatsApp o SMS'); };
 // Cabaret
 var showsGrid=document.getElementById('showsGrid'), showSel=document.getElementById('showSel');
-SHOWS.forEach(function(s){var el=document.createElement('article');el.className='card';el.innerHTML='<div class="card-body"><span class="badge">'+s.date+'</span><h3 style="margin-top:10px">'+s.title+'</h3><p class="muted small" style="margin:0">'+s.desc+'</p></div>';showsGrid.appendChild(el); var o=document.createElement('option');o.value=s.title;o.textContent=s.title+' — '+s.date;showSel.appendChild(o);});
+SHOWS.forEach(function(s){var el=document.createElement('div');el.className='show-row';el.innerHTML='<strong>'+s.title+'</strong> <span class="muted">· '+s.date+'</span>';showsGrid.appendChild(el); var o=document.createElement('option');o.value=s.title;o.textContent=s.title+' — '+s.date;showSel.appendChild(o);});
 function resTotalCalc(){return (+document.getElementById('resZone').value)*(+document.getElementById('resPeople').value||1)}
 function resTotalText(){var z=document.getElementById('resZone');var t=z.options[z.selectedIndex].text;if(t.indexOf('gratis')>=0)return 'Entrada gratis';if(t.indexOf('confirmar')>=0)return 'A confirmar por WhatsApp';return fmt(resTotalCalc())}
 function updateRes(){document.getElementById('resTotal').textContent=resTotalText()}
