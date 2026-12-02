@@ -63,6 +63,12 @@ section{padding:34px 0}
 .dish{display:flex;flex-direction:column}
 .dish img{height:150px;object-fit:cover;width:100%}
 .price{font-family:JetBrains Mono,monospace;font-weight:700;color:var(--brand)}
+.menu-group-title{font-size:1.35rem;margin:20px 0 2px}
+.menu-subcat{font-weight:800;margin:14px 0 2px;color:var(--brand)}
+.menu-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px dashed var(--line)}
+.menu-row .m-name{font-weight:700}
+.menu-row .m-desc{font-size:.85rem;color:var(--muted)}
+.menu-row .m-side{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .filters button{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600}
 .filters button.active{background:var(--brand);color:#fff;border-color:var(--brand)}
@@ -99,8 +105,6 @@ summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:
 .order{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
 .badge{font-size:.75rem;font-weight:800;padding:4px 8px;border-radius:999px;background:var(--gold-bg);color:var(--gold)}
 .badge.green{background:#DCFCE7;color:#166534}
-.toggle{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);padding:10px 14px;border-radius:999px;width:fit-content}
-.hide-images img{display:none !important}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#111;color:#fff;padding:12px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:none;z-index:50;max-width:92vw;text-align:center}
 footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 .qr{width:132px;height:132px;background:#fff;padding:10px;border-radius:14px;border:1px solid var(--line);display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
@@ -136,40 +140,32 @@ section{scroll-margin-top:72px}
 <body>
 <div class="wrap">
   <header class="hero">
-    <span class="pill">Complejo Faro-Colonial · Guanabacoa, La Habana · Sin app · Sin servidor caro</span>
+    <span class="pill">Complejo Faro-Colonial · Guanabacoa, La Habana</span>
     <div class="hero-grid">
       <div>
         <h1>El sabor de<br>Guanabacoa,<br>de día en tu casa<br>y de noche en la pista.</h1>
-        <p style="font-size:1.1rem">El complejo del edificio histórico de <strong>El Faro</strong> — su mirador y su torre de estilo morisco — en una sola página: de día, el <strong>restaurante El Colonial</strong> (patio al aire libre, mural colorido y escenario) llega a tu puerta; de noche, el <strong>bar El Faro</strong> y la disco <strong>“Baila sin límite”</strong> te esperan. Entras desde un enlace público o un QR, armas tu pedido en segundos y lo envías por WhatsApp ya escrito.</p>
-        <p class="muted"><strong>Máximo Gómez entre Pepe Antonio y División, Guanabacoa.</strong> Página ultraligera, con fotos optimizadas para cargar rápido — lista para publicarse con enlace público accesible desde Cuba y desde fuera, sin coste de hosting. Funciona aunque el internet esté flojo y tiene plan B por SMS.</p>
+        <p style="font-size:1.1rem">El complejo del edificio histórico de <strong>El Faro</strong> en una sola página: de día, el <strong>restaurante El Colonial</strong> llega a tu puerta; de noche, el <strong>bar El Faro</strong> y la disco <strong>“Baila sin límite”</strong> te esperan.</p>
+        <p class="muted"><strong>Máximo Gómez esq. Pepe Antonio, Guanabacoa.</strong> Teléfono del local: 52155923.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#cocina">Pedir en El Colonial</a>
           <a class="btn btn-teal" href="#cabaret">Reservar Baila sin límite</a>
           <a class="btn" href="#como-pedir">Cómo pedir</a>
         </div>
-        <label class="toggle" style="margin-top:16px"><input type="checkbox" id="dataSaver" style="width:20px;height:20px"> Modo ahorro de datos — oculta las fotos para cargar más rápido</label>
-      </div>
+        </div>
       <div class="hero-img">
         <img src="img/hero.webp" alt="Comida criolla cubana como la del restaurante El Colonial en Guanabacoa" loading="lazy">
         <div class="hero-badge"><strong>Un mismo complejo, todo el día:</strong> almuerzo en el patio, comida en casa y baile de noche bajo El Faro.</div>
       </div>
     </div>
-    <div class="stats">
-      <div class="stat"><b>0 USD</b><span class="muted small">hosting para empezar<br>GitHub / Netlify / Cloudflare Pages</span></div>
-      <div class="stat"><b>Fotos optimizadas</b><span class="muted small">para cargar rápido<br>con datos móviles en Cuba</span></div>
-      <div class="stat"><b>30 seg</b><span class="muted small">para armar un pedido<br>y enviarlo por WhatsApp</span></div>
-      <div class="stat"><b>3 en 1</b><span class="muted small">El Colonial + Bar El Faro<br>+ Baila sin límite</span></div>
-    </div>
   </header>
 </div>
 
 <nav class="nav"><div class="wrap nav-inner">
-  <button class="active" data-target="cocina">Pedir · El Colonial</button>
+  <button class="active" data-target="cocina">Comidas y bebidas</button>
   <button data-target="cabaret">Cabaret · Bar El Faro</button>
   <button data-target="billar-eventos">Billar y eventos</button>
-  <button data-target="complejo">El complejo</button>
-  <button data-target="como-pedir">Cómo pedir</button>
   <button data-target="comentarios">Comentarios</button>
+  <button data-target="como-pedir">Cómo pedir</button>
 </div></nav>
 
 <main class="wrap">
@@ -239,7 +235,7 @@ section{scroll-margin-top:72px}
   <!-- COCINA -->
   <section id="cocina">
     <span class="pill" style="background:#FFF1E6;color:#9A3412">Restaurante El Colonial · Patio, mural y escenario</span>
-    <h2 style="margin-top:12px">Los clásicos de El Colonial — a domicilio</h2>
+    <h2 style="margin-top:12px">Comidas y bebidas — menú del local</h2>
     <p class="muted">El menú real del bar-restaurante, con precios en CUP: desayuno de la casa, pizzas napolitanas con agregos, picaderas, destilados, cocteles y las cervezas del bar. Toca “Añadir”, elige tu zona y envía: el mensaje llega listo a WhatsApp.</p>
     <div class="menu-grid" style="margin:16px 0">
       <figure class="card" style="margin:0"><img src="img/menu-comida.webp" alt="Menú de comida del bar-restaurante Faro-Colonial: desayuno de la casa, pizzas, agregos y picaderas" style="height:auto" loading="lazy"><figcaption class="card-body small muted">Menú de comida — precios en CUP, del menú del local (1 dic 2026).</figcaption></figure>
@@ -247,16 +243,11 @@ section{scroll-margin-top:72px}
     </div>
     <div class="filters" id="filters">
       <button class="active" data-filter="all">Todo</button>
-      <button data-filter="desayuno">Desayuno</button>
-      <button data-filter="pizza">Pizzas</button>
-      <button data-filter="picaderas">Picaderas</button>
-      <button data-filter="destilados">Destilados</button>
-      <button data-filter="cocteles">Cocteles</button>
-      <button data-filter="bar">Del bar</button>
-      <button data-filter="combo">Combos</button>
+      <button data-filter="comidas">Comidas</button>
+      <button data-filter="bebidas">Bebidas</button>
     </div>
     <div class="grid2">
-      <div class="menu-grid" id="menuGrid"></div>
+      <div id="menuGrid"></div>
       <aside class="cart" aria-label="Tu pedido">
         <h3>Tu pedido</h3>
         <div class="field" style="display:none"><label for="bizPhone">WhatsApp del negocio (lo configura el dueño)</label><input id="bizPhone" type="tel" value="5355178896" inputmode="numeric"><p class="small muted" style="margin:4px 0 0">En la versión real aquí va el número del negocio. Cámbialo para probar.</p></div>
@@ -280,19 +271,17 @@ section{scroll-margin-top:72px}
           <button class="btn" id="copyOrder" style="flex:1">Copiar pedido</button>
           <a class="btn" id="smsLink" href="#" style="flex:1">Plan B: SMS</a>
         </div>
-        <p class="small muted" style="margin-top:10px">Al enviar, el pedido también se anota en el <a href="#panel">Panel del negocio</a> de esta página.</p>
       </aside>
     </div>
 
-    <div style="margin-top:22px" class="combo">
+    <div style="margin-top:22px;display:block" class="combo">
       <div>
         <span class="pill" style="background:rgba(255,255,255,.18);color:#fff;border:none">La idea novedosa</span>
         <h3 style="font-size:1.5rem;margin-top:10px;color:#fff">Combo “Del Colonial a la pista”</h3>
         <p style="opacity:.92">Cena de El Colonial en casa y mesa en “Baila sin límite”, en el Bar El Faro, esa misma noche — en un solo pedido. Nadie más en Guanabacoa puede vender esa noche completa: comida, faro, patio y pista están en el mismo complejo.</p>
         <button class="btn" id="addCombo">Añadir noche completa — precio por WhatsApp</button>
       </div>
-      <img src="img/combo-colonial.webp" alt="Comida de El Colonial lista para entregar a domicilio en Guanabacoa" loading="lazy" style="border-radius:16px;height:100%;object-fit:cover;min-height:200px">
-    </div>
+          </div>
   </section>
 
   <!-- CABARET -->
@@ -367,22 +356,9 @@ section{scroll-margin-top:72px}
   <section id="complejo" style="border-top:1px solid var(--line)">
     <span class="pill" style="background:#ECFEFF;color:#155E63">El lugar · Edificio histórico de El Faro</span>
     <h2 style="margin-top:12px">Un complejo, dos ambientes y una torre que se ve desde lejos</h2>
-    <p class="muted">En Máximo Gómez entre Pepe Antonio y División, en pleno Guanabacoa, el edificio de El Faro — con su mirador y su torre de estilo morisco — reúne todo lo que vende esta página. Por eso funciona como un solo negocio en internet: quien entra por una pizza descubre la disco, y quien reserva la disco pide la cena.</p>
-    <div class="menu-grid" style="margin-top:16px">
-      <article class="card"><div class="card-body">
-        <span class="badge">De día · Restaurante</span>
-        <h3 style="margin-top:10px">El Colonial</h3>
-        <p class="muted small">Patio al aire libre, mural colorido y escenario. Aquí se sirve el menú del bar-restaurante — desayuno de la casa, pizzas napolitanas, picaderas, cocteles y destilados — y de aquí salen los pedidos a domicilio para Guanabacoa y alrededores.</p>
-      </div></article>
-      <article class="card"><div class="card-body">
-        <span class="badge">De noche · Bar y disco</span>
-        <h3 style="margin-top:10px">Bar El Faro + Baila sin límite</h3>
-        <p class="muted small">La barra de El Faro pone el ambiente nocturno y la previa; después, la pista se enciende: luces láser, música y baile en pareja en las noches de disco “Baila sin límite”. La reserva de mesa se hace desde esta misma página, por WhatsApp.</p>
-      </div></article>
-    </div>
+    <p class="muted">En Máximo Gómez esq. Pepe Antonio, en pleno Guanabacoa, el edificio de El Faro — con su mirador y su torre de estilo morisco — reúne el restaurante, el bar y la disco en un solo complejo.</p>
     <div class="card" style="margin-top:14px"><div class="card-body">
-      <h3>Lista para publicar: enlace público, sin pagar hosting</h3>
-      <p class="muted small" style="margin:0">Esta página es ligera: un archivo pequeño con sus fotos optimizadas en su propia carpeta. Publicada en un hosting gratuito (GitHub Pages, Netlify o Cloudflare Pages) queda con un <strong>enlace público https</strong> que abre igual desde Guanabacoa que desde fuera de Cuba — ideal para que la familia en el exterior también pida comida para los de aquí o reserve la noche. Ese enlace es el que va en el QR, en la página de Facebook del complejo y en el estado de WhatsApp. Sin mensualidad, sin tarjeta y sin servidor propio.</p>
+      <p style="margin:0"><strong>Dirección:</strong> Máximo Gómez esq. Pepe Antonio, Guanabacoa, La Habana · <strong>Teléfono:</strong> 52155923 · <strong>WhatsApp:</strong> +53 5 5178896<br><strong>Horario:</strong> viernes y sábado 6:00 p. m.–2:00 a. m.; domingos 4:00 p. m.–10:00 p. m.</p>
     </div></div>
   </section>
 
@@ -400,63 +376,11 @@ section{scroll-margin-top:72px}
   </section>
 
   <!-- COMO FUNCIONA -->
-  <details class="guia"><summary>Guía del negocio — para el equipo del complejo</summary>
-  <section id="como" style="border-top:1px solid var(--line)">
-    <span class="pill" style="background:#ECFDF5;color:#065F46">Arquitectura pensada para Cuba</span>
-    <h2 style="margin-top:12px">¿Hosting? ¿Internet? Así se resuelve</h2>
-    <div class="steps">
-      <div class="step"><div class="step-num">1</div><h3>Un enlace y un QR</h3><p class="muted small">El QR va en volantes, en la puerta del local, en las mesas del cabaret y en el estado de WhatsApp. Escanear es pedir: no hay tienda de aplicaciones de por medio.</p></div>
-      <div class="step"><div class="step-num">2</div><h3>Páginas ligeras, sin servidor</h3><p class="muted small">Menú y cartelera son páginas estáticas. Se alojan gratis en GitHub Pages, Netlify o Cloudflare Pages. Sin mensualidad, sin tarjeta internacional y sin servidor que se caiga.</p></div>
-      <div class="step"><div class="step-num">3</div><h3>WhatsApp es el “backend”</h3><p class="muted small">El pedido viaja como mensaje de WhatsApp ya redactado. El negocio confirma, asigna repartidor o mesa y avisa por el mismo chat. Si no hay datos, el mismo texto sale por SMS.</p></div>
-      <div class="step"><div class="step-num">4</div><h3>El cobro, como ya se hace</h3><p class="muted small">Efectivo contra entrega, Transfermóvil o EnZona al confirmar. Nada de pasarelas extranjeras que en Cuba no se pueden cobrar.</p></div>
-    </div>
-
-    <div class="grid2" style="margin-top:20px">
-      <div>
-        <h3>Qué necesita cada quien</h3>
-        <table>
-          <tr><th>Cliente</th><td>Un teléfono con WhatsApp y un poco de datos para abrir el enlace la primera vez. Después el menú queda guardado en el teléfono y abre aunque la conexión esté floja.</td></tr>
-          <tr><th>Negocio</th><td>Un teléfono con WhatsApp Business (gratis): catálogo, respuestas rápidas y etiquetas para “en cocina”, “en camino”, “entregado”.</td></tr>
-          <tr><th>Tú como dueño del sistema</th><td>Solo actualizar precios y cartelera editando la página. Sin panel complejo que mantener en la fase 1.</td></tr>
-        </table>
-        <h3 style="margin-top:20px">Fases para crecer sin romper lo que funciona</h3>
-        <table>
-          <tr><th>Fase 1 — Hoy</th><td>Este prototipo: menú + reservas por WhatsApp. Costo de infraestructura: 0.</td></tr>
-          <tr><th>Fase 2</th><td>Hoja de cálculo o panel simple con pedidos del día, control de mesas por noche y lista de repartidores.</td></tr>
-          <tr><th>Fase 3</th><td>Solo si el volumen lo pide: base de datos, seguimiento del repartidor y pago anticipado. Se añade sin cambiar el enlace ni el QR.</td></tr>
-        </table>
-      </div>
-      <div class="card"><div class="card-body" style="display:flex;gap:16px;align-items:start">
-        <div><div class="qr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="small muted" style="text-align:center;margin:8px 0 0">QR de demostración</p></div>
-        <div><h3>El QR es la tienda</h3><p class="muted small">En Cuba mucha gente no busca en Google: escanea, entra a un grupo o abre un enlace de WhatsApp. Por eso la “tienda” no es una app: es este QR pegado donde ya está el cliente — la guagua, el agro, la puerta de El Faro y la caja de la pizza.</p><p class="small"><strong>Consejo:</strong> imprime el mismo QR para los dos negocios. Quien pide una pizzeta descubre Baila sin límite, y quien reserva la disco pide la cena de El Colonial.</p></div>
-      </div></div>
-    </div>
-
-    <details><summary>¿Y si el cliente no tiene internet en ese momento?</summary><p class="muted">El menú ya visitado queda guardado en el teléfono. Para pedir sin datos queda el plan B: el botón SMS de esta página arma el mismo pedido como mensaje de texto. Y el número del negocio siempre visible para llamar, como se ha hecho siempre.</p></details>
-    <details><summary>¿De verdad no hace falta hosting pagado?</summary><p class="muted">Para la fase 1, no. Las páginas estáticas se publican gratis. Haría falta pagar solo si en fase 3 quieres una base de datos propia o pagos en línea integrados — y para entonces el negocio ya estaría vendiendo.</p></details>
-    <details><summary>¿Qué tipo de solicitud formal conviene presentar?</summary><p class="muted">Una solicitud de <strong>plataforma web ligera (PWA) con dos módulos — catálogo de comida con pedidos por WhatsApp y cartelera de cabaret con reservas — sin comercio electrónico en línea en la primera fase</strong>. Ese alcance es el que un desarrollador en Cuba puede cotizar y entregar rápido, sin prometer pagos o servidores que aquí no se sostienen.</p></details>
-  </section>
-
-  <!-- PANEL -->
-  <section id="panel" style="border-top:1px solid var(--line)">
-    <span class="pill" style="background:#EFF6FF;color:#1D4ED8">Vista del negocio · Demo en vivo</span>
-    <h2 style="margin-top:12px">Panel del negocio</h2>
-    <p class="muted">Esto es lo que vería el equipo cuando un pedido o una reserva entra por WhatsApp. En esta demo los pedidos que envíes arriba aparecen aquí al momento — prueba a hacer uno y baja a verlo. En la versión real esta vista puede ser WhatsApp Business con etiquetas o una hoja compartida del día.</p>
-    <div class="stats">
-      <div class="stat"><b id="statOrders">0</b><span class="muted small">pedidos en esta demo</span></div>
-      <div class="stat"><b id="statRes">0</b><span class="muted small">reservas en esta demo</span></div>
-      <div class="stat"><b id="statSales">0 CUP</b><span class="muted small">ventas simuladas</span></div>
-      <div class="stat"><b id="statTables">9 / 12</b><span class="muted small">mesas libres esta noche</span></div>
-    </div>
-    <div id="panelList"><p class="muted">Todavía no hay movimientos. Haz un pedido o una reserva y aparecerá aquí.</p></div>
-  </section>
-  </details>
 </main>
 
 <footer><div class="wrap">
-  <strong>Complejo Faro-Colonial Guanabacoa</strong> — Máximo Gómez entre Pepe Antonio y División, Guanabacoa, La Habana. Bar El Faro · Restaurante El Colonial.<br>
-  Precios en CUP según el menú del bar-restaurante del local (1 dic 2026). WhatsApp de pedidos y reservas: +53 5 5178896. Teléfono del local: 52155923.<br>
-  Fotos de los platos: imágenes de referencia publicadas en la web por restaurantes y sitios de cocina cubana; se sustituirán por las fotos reales del local.
+  <strong>Complejo Faro-Colonial Guanabacoa</strong> — Máximo Gómez esq. Pepe Antonio, Guanabacoa, La Habana. Bar El Faro · Restaurante El Colonial.<br>
+  Precios en CUP según el menú del local (1 dic 2026). WhatsApp de pedidos y reservas: +53 5 5178896. Teléfono del local: 52155923.
 </div></footer>
 
 <div class="mobile-cta">
@@ -527,18 +451,35 @@ var SHOWS=[
  {id:"s3",title:"Domingo — Música y discotemba",date:"Domingos · 4:00 p. m.–10:00 p. m.",desc:"Solo música, ofertas gastronómicas y discotemba. Cover: 500 CUP por persona."},
  {id:"s4",title:"Bar El Faro — Entrada gratis",date:"Viernes a domingo",desc:"Bar para disfrutar en familia, con el mirador y la torre morisca. También se pueden reservar mesas, cenas y eventos, igual que en El Colonial."}
 ];
-var cart={}, panel=[], selectedTable=null, occupied=[3,7,11];
+var cart={}, selectedTable=null, occupied=[3,7,11];
 var fmt=function(n){return n.toLocaleString('es-CU')+" CUP"};
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none'},3200)}
+var GROUPS=[
+ {key:'comidas',title:'Comidas',cats:[
+   {cat:'desayuno',title:'Desayuno de la casa'},
+   {cat:'pizza',title:'Pizzas y agregos'},
+   {cat:'picaderas',title:'Picaderas'}]},
+ {key:'bebidas',title:'Bebidas',cats:[
+   {cat:'destilados',title:'Destilados y licores'},
+   {cat:'cocteles',title:'Cocteles'},
+   {cat:'bar',title:'Del bar'}]}
+];
 function renderMenu(filter){
   var g=document.getElementById('menuGrid'); g.innerHTML='';
-  MENU.filter(function(m){return filter==='all'||m.cat===filter}).forEach(function(m){
-    var qty=cart[m.id]||0;
-    var el=document.createElement('article'); el.className='card dish';
-    var imgHtml=m.img?'<img src="'+m.img+'" alt="'+m.name+'" loading="lazy">':'';
-    var priceHtml=m.price?fmt(m.price):'Precio por WhatsApp';
-    el.innerHTML=imgHtml+'<div class="card-body"><h3>'+m.name+'</h3><p class="muted small" style="margin:0 0 10px">'+m.desc+'</p><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="price">'+priceHtml+'</span>'+(qty?'<span class="qty"><button data-dec="'+m.id+'" aria-label="Quitar uno">−</button><strong>'+qty+'</strong><button data-inc="'+m.id+'" aria-label="Añadir uno">+</button></span>':'<button class="btn btn-primary" data-add="'+m.id+'" style="min-height:42px;padding:9px 14px">Añadir</button>')+'</div></div>';
-    g.appendChild(el);
+  GROUPS.forEach(function(gr){
+    if(filter!=='all'&&filter!==gr.key)return;
+    var gh=document.createElement('h3'); gh.className='menu-group-title'; gh.textContent=gr.title; g.appendChild(gh);
+    gr.cats.forEach(function(c){
+      var items=MENU.filter(function(m){return m.cat===c.cat});
+      if(!items.length)return;
+      var h=document.createElement('p'); h.className='menu-subcat'; h.textContent=c.title; g.appendChild(h);
+      items.forEach(function(m){
+        var qty=cart[m.id]||0;
+        var row=document.createElement('div'); row.className='menu-row';
+        row.innerHTML='<div><div class="m-name">'+m.name+'</div><div class="m-desc">'+m.desc+'</div></div><div class="m-side"><span class="price">'+fmt(m.price)+'</span>'+(qty?'<span class="qty"><button data-dec="'+m.id+'" aria-label="Quitar uno">−</button><strong>'+qty+'</strong><button data-inc="'+m.id+'" aria-label="Añadir uno">+</button></span>':'<button class="btn btn-primary" data-add="'+m.id+'" style="min-height:42px;padding:9px 14px">Añadir</button>')+'</div>';
+        g.appendChild(row);
+      });
+    });
   });
   g.querySelectorAll('[data-add],[data-inc]').forEach(function(b){b.onclick=function(){var id=+ (b.dataset.add||b.dataset.inc); cart[id]=(cart[id]||0)+1; sync();}});
   g.querySelectorAll('[data-dec]').forEach(function(b){b.onclick=function(){var id=+b.dataset.dec; cart[id]--; if(cart[id]<=0)delete cart[id]; sync();}});
@@ -578,8 +519,7 @@ document.getElementById('addCombo').onclick=function(){cart[99]=(cart[99]||0)+1;
 function bizNum(){return document.getElementById('bizPhone').value.replace(/\D/g,'')||'5355178896'}
 document.getElementById('sendWA').onclick=function(){
   if(!Object.keys(cart).length){toast('Añade al menos un plato antes de enviar');return;}
-  var t=cartTotals(); panel.unshift({type:'Pedido de comida',detail:Object.keys(cart).map(function(id){var m=MENU.find(function(x){return x.id==id});return cart[id]+' × '+m.name}).join(', '),total:t.total,status:'Nuevo'});
-  renderPanel(); window.open('https://wa.me/'+bizNum()+'?text='+encodeURIComponent(orderText()),'_blank');
+  window.open('https://wa.me/'+bizNum()+'?text='+encodeURIComponent(orderText()),'_blank');
 };
 document.getElementById('copyOrder').onclick=function(){ if(!Object.keys(cart).length){toast('La cesta está vacía');return;} navigator.clipboard&&navigator.clipboard.writeText(orderText()); toast('Pedido copiado — pégalo en WhatsApp o SMS'); };
 // Cabaret
@@ -593,31 +533,10 @@ function updateRes(){document.getElementById('resTotal').textContent=resTotalTex
 ['resZone','resPeople'].forEach(function(id){document.getElementById(id).addEventListener('input',updateRes)}); updateRes();
 try{document.getElementById('resDate').value=new Date().toISOString().slice(0,10)}catch(e){}
 function resText(){return ["*RESERVA — Complejo Faro-Colonial · Bar El Faro / Baila sin límite*","","Show: "+showSel.value,"Fecha: "+document.getElementById('resDate').value,"Mesa: "+(selectedTable?('Mesa '+selectedTable):'Sin preferencia'),"Zona: "+document.getElementById('resZone').options[document.getElementById('resZone').selectedIndex].text,"Personas: "+document.getElementById('resPeople').value,"*Total en puerta: "+resTotalText()+"*","Nombre: "+(document.getElementById('resName').value||"—"),"Teléfono: "+(document.getElementById('resPhone').value||"—"),"Nota: "+(document.getElementById('resNotes').value||"—")].join("\n")}
-document.getElementById('sendRes').onclick=function(){ panel.unshift({type:'Reserva de cabaret',detail:showSel.value+' · '+(selectedTable?'Mesa '+selectedTable+' · ':'')+document.getElementById('resPeople').value+' personas',total:resTotalCalc(),status:'Nuevo'}); renderPanel(); window.open('https://wa.me/'+bizNum()+'?text='+encodeURIComponent(resText()),'_blank'); };
+document.getElementById('sendRes').onclick=function(){ window.open('https://wa.me/'+bizNum()+'?text='+encodeURIComponent(resText()),'_blank'); };
 document.getElementById('copyRes').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(resText()); toast('Reserva copiada');};
-// Panel
-function renderPanel(){
-  var list=document.getElementById('panelList');
-  var orders=panel.filter(function(p){return p.type.indexOf('Pedido')===0}).length;
-  var res=panel.filter(function(p){return p.type.indexOf('Reserva')===0}).length;
-  var sales=panel.reduce(function(a,p){return a+p.total},0);
-  document.getElementById('statOrders').textContent=orders;
-  document.getElementById('statRes').textContent=res;
-  document.getElementById('statSales').textContent=fmt(sales);
-  document.getElementById('statTables').textContent=(9-res)+' / 12';
-  if(!panel.length){list.innerHTML='<p class="muted">Todavía no hay movimientos.</p>';return;}
-  list.innerHTML='';
-  panel.forEach(function(p,idx){
-    var el=document.createElement('div');el.className='order';
-    el.innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>'+p.type+'</strong><span class="badge '+(p.status==='Nuevo'?'':'green')+'">'+p.status+'</span></div><p class="small muted" style="margin:6px 0">'+p.detail+'</p><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><strong>'+fmt(p.total)+'</strong><span><button class="btn" data-st="'+idx+'" style="min-height:38px;padding:7px 12px">Avanzar estado →</button></span></div>';
-    list.appendChild(el);
-  });
-  list.querySelectorAll('[data-st]').forEach(function(b){b.onclick=function(){var p=panel[+b.dataset.st]; var flow=['Nuevo','Confirmado','En cocina / Mesa lista','En camino / En puerta','Entregado / Cerrado']; var i=flow.indexOf(p.status); p.status=flow[Math.min(i+1,flow.length-1)]; renderPanel();};});
-}
 // Nav scroll
 document.querySelectorAll('.nav button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.nav button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth'});};});
-// Data saver
-document.getElementById('dataSaver').addEventListener('change',function(e){document.body.classList.toggle('hide-images',e.target.checked); toast(e.target.checked?'Modo ahorro activado: sin fotos, carga más rápido':'Modo ahorro desactivado');});
 // Comentarios: llegan a la administración por WhatsApp; el número no se muestra en la página
 document.getElementById('sendFb').onclick=function(){
   var txt=document.getElementById('fbText').value.trim();
