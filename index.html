@@ -68,6 +68,7 @@ section{padding:26px 0}
 .menu-subcat{font-weight:800;margin:14px 0 2px;color:var(--brand)}
 .menu-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 8px;border-bottom:1px dashed var(--line);border-radius:8px;transition:background .15s}
 .menu-row:hover{background:var(--surface2)}
+.more-btn{display:block;margin:8px auto 0;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:700;font-size:.85rem;cursor:pointer}
 .menu-row .m-name{font-weight:700}
 .menu-row .m-desc{font-size:.85rem;color:var(--muted)}
 .menu-row .m-side{display:flex;align-items:center;gap:10px;flex-shrink:0}
@@ -443,6 +444,7 @@ var SHOWS=[
  {id:"s4",title:"Bar El Faro — Entrada gratis",date:"Viernes a domingo",desc:"Bar para disfrutar en familia, con el mirador y la torre morisca. También se pueden reservar mesas, cenas y eventos, igual que en El Colonial."}
 ];
 var cart={};
+var pageShown={};
 var fmt=function(n){return n.toLocaleString('es-CU')+" CUP"};
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none'},3200)}
 var GROUPS=[
@@ -464,16 +466,19 @@ function renderMenu(filter){
       var items=MENU.filter(function(m){return m.cat===c.cat});
       if(!items.length)return;
       var h=document.createElement('p'); h.className='menu-subcat'; h.textContent=c.title; g.appendChild(h);
-      items.forEach(function(m){
+      var shown=pageShown[c.cat]||4;
+      items.slice(0,shown).forEach(function(m){
         var qty=cart[m.id]||0;
         var row=document.createElement('div'); row.className='menu-row';
         row.innerHTML='<div><div class="m-name">'+m.name+'</div><div class="m-desc">'+m.desc+'</div></div><div class="m-side"><span class="price">'+fmt(m.price)+'</span>'+(qty?'<span class="qty"><button data-dec="'+m.id+'" aria-label="Quitar uno">−</button><strong>'+qty+'</strong><button data-inc="'+m.id+'" aria-label="Añadir uno">+</button></span>':'<button class="btn btn-primary" data-add="'+m.id+'" style="min-height:42px;padding:9px 14px">Añadir</button>')+'</div>';
         g.appendChild(row);
       });
+      if(items.length>4){var mb=document.createElement('button');mb.className='more-btn';mb.dataset.cat=c.cat;mb.textContent=shown<items.length?('Ver más ('+(items.length-shown)+' más)'):'Ver menos';g.appendChild(mb);}
     });
   });
   g.querySelectorAll('[data-add],[data-inc]').forEach(function(b){b.onclick=function(){var id=+ (b.dataset.add||b.dataset.inc); cart[id]=(cart[id]||0)+1; sync();}});
   g.querySelectorAll('[data-dec]').forEach(function(b){b.onclick=function(){var id=+b.dataset.dec; cart[id]--; if(cart[id]<=0)delete cart[id]; sync();}});
+  g.querySelectorAll('.more-btn').forEach(function(b){b.onclick=function(){var cat=b.dataset.cat;var total=MENU.filter(function(m){return m.cat===cat}).length;var shown=pageShown[cat]||4;pageShown[cat]=shown>=total?4:shown+4;renderMenu(currentFilter);}});
 }
 function cartTotals(){
   var sub=0; Object.keys(cart).forEach(function(id){var m=MENU.find(function(x){return x.id==id}); sub+=m.price*cart[id];});
@@ -503,7 +508,7 @@ function sync(){
   document.getElementById('smsLink').href='sms:+'+document.getElementById('bizPhone').value+'?&body='+encodeURIComponent(orderText());
 }
 var currentFilter='all';
-document.getElementById('filters').addEventListener('click',function(e){if(e.target.tagName!=='BUTTON')return; currentFilter=e.target.dataset.filter; document.querySelectorAll('#filters button').forEach(function(b){b.classList.toggle('active',b===e.target)}); renderMenu(currentFilter);});
+document.getElementById('filters').addEventListener('click',function(e){if(e.target.tagName!=='BUTTON')return; currentFilter=e.target.dataset.filter; pageShown={}; document.querySelectorAll('#filters button').forEach(function(b){b.classList.toggle('active',b===e.target)}); renderMenu(currentFilter);});
 document.getElementById('zone').addEventListener('change',sync);
 document.getElementById('bizPhone').addEventListener('input',sync);
 document.getElementById('addCombo').onclick=function(){cart[99]=(cart[99]||0)+1; sync(); toast('Noche completa añadida: cena + Baila sin límite'); document.getElementById('cocina').scrollIntoView({behavior:'smooth'});};
