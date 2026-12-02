@@ -84,12 +84,6 @@ section{padding:34px 0}
 .total{font-size:1.15rem;font-weight:800;display:flex;justify-content:space-between;margin:12px 0}
 .show{border-radius:18px;overflow:hidden}
 .show img{height:220px;width:100%;object-fit:cover}
-.tables{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
-@media(max-width:560px){.tables{grid-template-columns:repeat(4,1fr)}}
-.table-btn{padding:12px 6px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;font-weight:700;text-align:center}
-.table-btn.selected{background:var(--brand2);color:#fff;border-color:var(--brand2)}
-.table-btn.occupied{opacity:.45;text-decoration:line-through}
-.stage{background:#111;color:#FDE68A;text-align:center;padding:12px;border-radius:12px;font-weight:800;letter-spacing:.12em}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 @media(max-width:800px){.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.steps{grid-template-columns:1fr}}
@@ -295,20 +289,7 @@ section{scroll-margin-top:72px}
     </div>
     <div class="menu-grid shows-grid" id="showsGrid"></div>
 
-    <div class="grid2" style="margin-top:22px">
-      <div class="card"><div class="card-body">
-        <h3>Elige tu mesa — patio y pista</h3>
-        <p class="muted small">Mesas del patio de El Colonial, frente al escenario y cerca de la pista de baile. Toca una mesa libre; las tachadas ya están reservadas.</p>
-        <div class="stage">ESCENARIO · PISTA DE BAILE</div>
-        <div class="tables" id="tables"></div>
-        <p class="small">Mesa seleccionada: <strong id="selectedTable">Ninguna</strong></p>
-        <ul class="small muted" style="padding-left:18px">
-          <li><strong>Viernes — Noches urbanas:</strong> cover a confirmar por WhatsApp</li>
-          <li><strong>Sábado — Cabaret:</strong> 1.000 CUP / persona</li>
-          <li><strong>Domingo — Música y discotemba:</strong> 500 CUP / persona</li>
-          <li><strong>Bar El Faro:</strong> entrada gratis</li>
-        </ul>
-      </div></div>
+    <div style="margin-top:22px;max-width:560px">
       <aside class="cart">
         <h3>Reservar</h3>
         <div class="field"><label for="showSel">Show</label><select id="showSel"></select></div>
@@ -319,6 +300,7 @@ section{scroll-margin-top:72px}
         <div class="field"><label for="resPhone">Teléfono</label><input id="resPhone" type="tel" placeholder="5xxxxxxx"></div>
         <div class="field"><label for="resNotes">Nota (cumpleaños, aniversario…)</label><input id="resNotes" type="text" placeholder="Opcional"></div>
         <div class="total"><span>Total a pagar en puerta</span><span id="resTotal">1 000 CUP</span></div>
+        <p class="small muted">La mesa la asigna el complejo al confirmar la reserva por WhatsApp.</p>
         <button class="btn btn-wa" id="sendRes" style="width:100%">Reservar por WhatsApp</button>
         <button class="btn" id="copyRes" style="width:100%;margin-top:8px">Copiar reserva</button>
       </aside>
@@ -451,7 +433,7 @@ var SHOWS=[
  {id:"s3",title:"Domingo — Música y discotemba",date:"Domingos · 4:00 p. m.–10:00 p. m.",desc:"Solo música, ofertas gastronómicas y discotemba. Cover: 500 CUP por persona."},
  {id:"s4",title:"Bar El Faro — Entrada gratis",date:"Viernes a domingo",desc:"Bar para disfrutar en familia, con el mirador y la torre morisca. También se pueden reservar mesas, cenas y eventos, igual que en El Colonial."}
 ];
-var cart={}, selectedTable=null, occupied=[3,7,11];
+var cart={};
 var fmt=function(n){return n.toLocaleString('es-CU')+" CUP"};
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none'},3200)}
 var GROUPS=[
@@ -525,14 +507,12 @@ document.getElementById('copyOrder').onclick=function(){ if(!Object.keys(cart).l
 // Cabaret
 var showsGrid=document.getElementById('showsGrid'), showSel=document.getElementById('showSel');
 SHOWS.forEach(function(s){var el=document.createElement('article');el.className='card';el.innerHTML='<div class="card-body"><span class="badge">'+s.date+'</span><h3 style="margin-top:10px">'+s.title+'</h3><p class="muted small" style="margin:0">'+s.desc+'</p></div>';showsGrid.appendChild(el); var o=document.createElement('option');o.value=s.title;o.textContent=s.title+' — '+s.date;showSel.appendChild(o);});
-var tablesEl=document.getElementById('tables');
-for(var i=1;i<=12;i++){var b=document.createElement('button');b.className='table-btn'+(occupied.indexOf(i)>=0?' occupied':'');b.textContent='Mesa '+i; if(occupied.indexOf(i)<0){(function(n,btn){btn.onclick=function(){selectedTable=n;document.getElementById('selectedTable').textContent='Mesa '+n;document.querySelectorAll('.table-btn').forEach(function(x){x.classList.remove('selected')});btn.classList.add('selected'); updateRes();};})(i,b);} tablesEl.appendChild(b);}
 function resTotalCalc(){return (+document.getElementById('resZone').value)*(+document.getElementById('resPeople').value||1)}
 function resTotalText(){var z=document.getElementById('resZone');var t=z.options[z.selectedIndex].text;if(t.indexOf('gratis')>=0)return 'Entrada gratis';if(t.indexOf('confirmar')>=0)return 'A confirmar por WhatsApp';return fmt(resTotalCalc())}
 function updateRes(){document.getElementById('resTotal').textContent=resTotalText()}
 ['resZone','resPeople'].forEach(function(id){document.getElementById(id).addEventListener('input',updateRes)}); updateRes();
 try{document.getElementById('resDate').value=new Date().toISOString().slice(0,10)}catch(e){}
-function resText(){return ["*RESERVA — Complejo Faro-Colonial · Bar El Faro / Baila sin límite*","","Show: "+showSel.value,"Fecha: "+document.getElementById('resDate').value,"Mesa: "+(selectedTable?('Mesa '+selectedTable):'Sin preferencia'),"Zona: "+document.getElementById('resZone').options[document.getElementById('resZone').selectedIndex].text,"Personas: "+document.getElementById('resPeople').value,"*Total en puerta: "+resTotalText()+"*","Nombre: "+(document.getElementById('resName').value||"—"),"Teléfono: "+(document.getElementById('resPhone').value||"—"),"Nota: "+(document.getElementById('resNotes').value||"—")].join("\n")}
+function resText(){return ["*RESERVA — Complejo Faro-Colonial · Bar El Faro / Baila sin límite*","","Show: "+showSel.value,"Fecha: "+document.getElementById('resDate').value,"Mesa: la asigna el complejo al confirmar","Zona: "+document.getElementById('resZone').options[document.getElementById('resZone').selectedIndex].text,"Personas: "+document.getElementById('resPeople').value,"*Total en puerta: "+resTotalText()+"*","Nombre: "+(document.getElementById('resName').value||"—"),"Teléfono: "+(document.getElementById('resPhone').value||"—"),"Nota: "+(document.getElementById('resNotes').value||"—")].join("\n")}
 document.getElementById('sendRes').onclick=function(){ window.open('https://wa.me/'+bizNum()+'?text='+encodeURIComponent(resText()),'_blank'); };
 document.getElementById('copyRes').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(resText()); toast('Reserva copiada');};
 // Nav scroll
