@@ -526,7 +526,7 @@ document.getElementById('sendWA').onclick=function(){
 document.getElementById('copyOrder').onclick=function(){ if(!Object.keys(cart).length){toast('La cesta está vacía');return;} navigator.clipboard&&navigator.clipboard.writeText(orderText()); toast('Pedido copiado — pégalo en WhatsApp o SMS'); };
 // Cabaret
 var showsGrid=document.getElementById('showsGrid'), showSel=document.getElementById('showSel');
-SHOWS.forEach(function(s){var el=document.createElement('div');el.className='show-row';el.innerHTML='<strong>'+s.title+'</strong> <span class="muted">· '+s.date+'</span>';showsGrid.appendChild(el); var o=document.createElement('option');o.value=s.title;o.textContent=s.title+' — '+s.date;showSel.appendChild(o);});
+SHOWS.forEach(function(s){var el=document.createElement('div');el.className='show-row';el.innerHTML='<strong>'+s.title+'</strong> <span class="muted">· '+s.date+'</span><div class="muted small" style="margin-top:2px">'+s.desc+'</div>';showsGrid.appendChild(el); var o=document.createElement('option');o.value=s.title;o.textContent=s.title+' — '+s.date;showSel.appendChild(o);});
 function resTotalCalc(){return (+document.getElementById('resZone').value)*(+document.getElementById('resPeople').value||1)}
 function resTotalText(){var z=document.getElementById('resZone');var t=z.options[z.selectedIndex].text;if(t.indexOf('gratis')>=0)return 'Entrada gratis';if(t.indexOf('confirmar')>=0)return 'A confirmar por WhatsApp';return fmt(resTotalCalc())}
 function updateRes(){document.getElementById('resTotal').textContent=resTotalText()}
